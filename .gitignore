@@ -1,0 +1,5 @@
+# Local backups (not published)
+_archive/
+
+# macOS
+.DS_Store

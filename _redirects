@@ -1,0 +1,9 @@
+# Netlify redirects: old step pages were merged into host.html (Nov 29, 2026)
+/start-here.html          /host.html#toolkit   301
+/facilitator-guide.html   /host.html#session   301
+/presentation.html        /host.html#toolkit   301
+/activity.html            /host.html#toolkit   301
+/handouts.html            /host.html#toolkit   301
+/promotion-kit.html       /host.html#toolkit   301
+/evaluation.html          /host.html#toolkit   301
+/sources-credits.html     /host.html#toolkit   301

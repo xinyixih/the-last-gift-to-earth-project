@@ -73,6 +73,63 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   }
 
+  // ---------- Folder tabs (Learn page: greener options) ----------
+  document.querySelectorAll("[data-tabs]").forEach((folder) => {
+    const tabs = [...folder.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+    const select = (i, focus) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      // keep the active tab visible in the (horizontally scrollable) tab row without moving the page
+      const bar = tabs[i].parentElement, tb = tabs[i];
+      if (tb.offsetLeft < bar.scrollLeft || tb.offsetLeft + tb.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+        bar.scrollLeft = tb.offsetLeft - 12;
+      }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i, false));
+      t.addEventListener("keydown", (e) => {
+        const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in map)) return;
+        e.preventDefault();
+        select((map[e.key] + tabs.length) % tabs.length, true);
+      });
+    });
+    // Open a specific folder from the URL, e.g. learn.html#option-composting
+    const fromHash = tabs.findIndex((t) => location.hash === "#option-" + t.id.replace("tab-", ""));
+    const preset = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+    select(fromHash >= 0 ? fromHash : Math.max(preset, 0), false);
+    if (fromHash >= 0) folder.closest("section").scrollIntoView({ block: "start" });
+    // Same-page menu clicks (e.g. "What is green burial?" while already on learn.html)
+    window.addEventListener("hashchange", () => {
+      const i = tabs.findIndex((t) => location.hash === "#option-" + t.id.replace("tab-", ""));
+      if (i >= 0) { select(i, false); folder.closest("section").scrollIntoView({ block: "start" }); }
+    });
+  });
+
+  // ---------- Reading progress bar (only on long pages) ----------
+  const prog = document.querySelector(".read-progress");
+  if (prog) {
+    const bar = prog.querySelector("span");
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const long = document.documentElement.scrollHeight > window.innerHeight * 5;
+      prog.classList.toggle("is-on", long);
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+      ticking = false;
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   // ---------- Fade-in on scroll ----------
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
