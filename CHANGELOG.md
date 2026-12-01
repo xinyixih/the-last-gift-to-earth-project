@@ -15,6 +15,12 @@ A record of changes to The Last Gift to Earth website. Newest changes go at the 
 
 ---
 
+## 2026-12-01: Removed small labels above home page headings
+**Who:** Kristine, with Claude
+
+- **Design:** On `index.html`, removed the small brown labels above three headings ("The basics", "Why it matters", "A question to sit with"). The headings already say what each section is about. The audience labels on the two path cards ("For individuals & families", "For organizations") stay, because they help visitors choose.
+- **Design:** On `about.html`, removed the same kind of labels ("About us", "Our research", "Get started"). Learn and Host a session keep theirs.
+
 ## 2026-11-29: ⭐ New "Held" style across the whole site (branch `held-style`)
 **Who:** Kristine, with Claude
 
