@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style experiment · "Held" · The Last Gift to Earth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   "HELD" — the feeling of lying wrapped in a blanket,
+   in a wicker basket, under the trees.
+   ========================================================= */
+:root {
+  --cream: #F7F0E4;      /* blanket */
+  --oat: #EFE4D2;        /* wool, a shade deeper */
+  --linen: #FBF7F0;      /* lightest */
+  --moss: #3E5634;       /* deep leaf */
+  --fern: #6B8455;       /* light leaf */
+  --wicker: #8C6434;     /* honey-brown, text-safe */
+  --honey: #D3A464;      /* sunlight */
+  --bark: #3A3027;       /* warm dark text */
+  --soil: #5E5246;       /* body text */
+  --dust: #8A7D6E;       /* muted */
+  --line: #E3D5BF;
+
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Source Sans 3", system-ui, sans-serif;
+
+  --fold: 56px;          /* the soft "blanket" curve on section tops */
+  --section: 120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--soil); font: 17px/1.75 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; color: var(--bark); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.25rem); font-weight: 300; }
+h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+p { margin: 0 0 1.1em; }
+a { color: var(--moss); text-underline-offset: 4px; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(1160px, 100% - 56px); margin-inline: auto; }
+.narrow { width: min(680px, 100% - 56px); margin-inline: auto; }
+.label { display: block; font: 500 .9375rem var(--sans); color: var(--wicker); margin-bottom: .75rem; }
+.lead { font-family: var(--serif); font-size: 1.375rem; line-height: 1.55; color: var(--bark); font-weight: 300; }
+.letter { font-family: var(--serif); font-size: 1.3rem; line-height: 1.7; color: var(--bark); font-weight: 300; }
+.letter p:first-of-type::first-letter { font-size: 3.2em; float: left; line-height: .9; margin: .06em .08em 0 0; color: var(--moss); font-weight: 400; }
+
+/* experiment banner */
+.exp { background: #2b2721; color: #fff; font: 13px/1.4 system-ui, sans-serif; text-align: center; padding: 8px; }
+
+/* ---------- header: a solid, sticky cream bar (from the original site) ---------- */
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(251,247,240,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 400 1.3rem var(--serif); color: var(--bark); text-decoration: none; }
+.brand svg { width: 22px; height: 22px; color: var(--moss); }
+.nav { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.nav > li { position: relative; }
+.nav > li > a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; color: var(--bark); text-decoration: none; font: 500 1rem var(--sans); }
+.nav > li > a:hover, .nav > li:focus-within > a { background: var(--oat); }
+.nav > li > a[aria-current="page"] { color: var(--moss); box-shadow: inset 0 -2px 0 var(--moss); border-radius: 0; }
+.nav .caret { width: 9px; height: 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-3px); opacity: .6; }
+.dropdown { position: absolute; top: calc(100% + 6px); left: 0; min-width: 260px; list-style: none; margin: 0; padding: 10px; background: var(--linen); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 40px rgba(60,40,20,.14); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: all .18s ease; }
+.nav > li:hover .dropdown, .nav > li:focus-within .dropdown { opacity: 1; visibility: visible; transform: none; }
+.dropdown .who { font-size: .8125rem; color: var(--wicker); padding: 6px 12px 8px; }
+.dropdown a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--bark); text-decoration: none; font-size: .9375rem; }
+.dropdown a:hover { background: var(--oat); }
+.nav .btn-toolkit { margin-left: 10px; padding: 10px 18px; border-radius: 999px; background: var(--moss); color: var(--linen); text-decoration: none; font: 500 .9375rem var(--sans); }
+.nav .btn-toolkit:hover { background: #33482b; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--wicker); outline-offset: 3px; }
+
+/* ---------- HERO: lying down, looking up ---------- */
+.hero { position: relative; height: min(60vh, 600px); min-height: 440px; overflow: hidden; background: #3b4a2c; }
+.hero .sky { position: absolute; inset: -4%; background: url("images/moodboard/web/canopy.jpg") center 40% / cover no-repeat; animation: breathe 40s ease-in-out infinite alternate; }
+/* dappled sunlight, drifting slowly — the only ambient motion on the page */
+.hero .dapple { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .55;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,236,190,.9) 0 6%, transparent 18%),
+    radial-gradient(circle at 70% 20%, rgba(255,236,190,.8) 0 4%, transparent 14%),
+    radial-gradient(circle at 55% 55%, rgba(255,236,190,.7) 0 5%, transparent 16%);
+  animation: drift 18s ease-in-out infinite alternate; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(30,36,22,.05), rgba(30,36,22,.0) 30%, rgba(30,36,22,.68) 100%); pointer-events: none; }
+.hero-copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 96px; color: #fff; }
+.hero-copy h1 { color: #fff; margin: 0 0 .3em; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.hero-copy p { font: 300 1.3rem/1.5 var(--serif); max-width: 30em; margin: 0; text-shadow: 0 1px 14px rgba(0,0,0,.45); }
+@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.06) translate(-1%, 1%); } }
+@keyframes drift { from { transform: translate(-3%, -2%); } to { transform: translate(4%, 3%); } }
+
+/* the blanket that tucks over the bottom of the hero, carrying the two paths */
+.tuck { position: relative; z-index: 2; margin-top: calc(var(--fold) * -1); background: var(--cream); border-radius: var(--fold) var(--fold) 0 0; padding: 40px 0 var(--section);
+  box-shadow: 0 -18px 40px rgba(40,30,15,.12); }
+.tuck::before { /* faint wool texture */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: .16; pointer-events: none;
+  background: url("images/moodboard/web/blanket.jpg") center / cover no-repeat; mix-blend-mode: multiply; }
+.tuck > * { position: relative; }
+.begin { font: italic 300 1.35rem var(--serif); color: var(--bark); margin: 0 0 20px; }
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.path { display: flex; border-radius: 26px; background: var(--linen); border: 1px solid var(--line); text-decoration: none; color: var(--soil); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.path:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(80,60,30,.13); border-color: var(--honey); }
+.path .body { padding: 28px 32px; display: flex; flex-direction: column; width: 100%; }
+.path .who { font: 600 .875rem var(--sans); color: var(--wicker); }
+.path .title { font: 400 1.65rem/1.2 var(--serif); color: var(--bark); margin: 4px 0 6px; }
+.path .desc { font-size: 1rem; line-height: 1.6; margin: 0 0 20px; max-width: 30em; }
+.path .go { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; font: 600 .9375rem var(--sans); color: var(--moss); }
+.path .go i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--moss); color: var(--linen); font-style: normal; transition: transform .25s ease; }
+.path:hover .go i { transform: translateX(3px); }
+
+/* ---------- a letter, not a report ---------- */
+.intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; }
+.intro .photo { border-radius: 28px; overflow: hidden; aspect-ratio: 4/5; }
+.intro .photo img { width: 100%; height: 100%; object-fit: cover; }
+.sign { font: italic 400 1.1rem var(--serif); color: var(--wicker); margin-top: 8px; }
+
+/* ---------- forest floor: the problem, gently ---------- */
+.floor { position: relative; padding: var(--section) 0; color: var(--linen); overflow: hidden; }
+.floor .bg { position: absolute; inset: 0; background: url("images/moodboard/web/forest-floor.jpg") center / cover; }
+.floor .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(34,30,22,.86) 0%, rgba(34,30,22,.72) 45%, rgba(34,30,22,.25) 100%); }
+.floor .wrap { position: relative; }
+.floor h2, .floor h4 { color: var(--linen); }
+.floor .label { color: var(--honey); }
+.floor .intro-line { max-width: 34em; font-size: 1.1rem; color: #EDE3D2; }
+.truths { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); gap: 40px 56px; margin-top: 56px; }
+.truth { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+.truth svg { width: 44px; height: 44px; color: var(--honey); }
+.truth h4 { margin: 0 0 6px; }
+.truth p { margin: 0; color: #E2D7C5; font-size: 1rem; }
+
+/* ---------- section that tucks over the previous one ---------- */
+.folded { position: relative; z-index: 2; margin-top: calc(var(--fold) * -1); border-radius: var(--fold) var(--fold) 0 0; padding: var(--section) 0; }
+.folded.cream { background: var(--cream); }
+.folded.oat { background: var(--oat); }
+.folded.linen { background: var(--linen); }
+
+/* ---------- a question to sit with ---------- */
+.question { text-align: center; }
+.question .q { font: italic 300 clamp(1.8rem, 3.4vw, 2.6rem)/1.3 var(--serif); color: var(--bark); max-width: 19em; margin: 0 auto 36px; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.chip { font: 500 1rem var(--sans); padding: .75em 1.4em; border-radius: 999px; border: 1px solid var(--line); background: var(--linen); color: var(--bark); cursor: pointer; transition: all .2s ease; }
+.chip:hover { border-color: var(--honey); }
+.chip[aria-pressed="true"] { background: var(--moss); color: var(--linen); border-color: var(--moss); }
+.answer { min-height: 3.4em; max-width: 34em; margin: 28px auto 0; font-size: 1.0625rem; color: var(--soil); }
+
+/* ---------- options: one option shown like a quiet scene ---------- */
+.scene { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; border-radius: 32px; overflow: hidden; background: var(--linen); box-shadow: 0 20px 50px rgba(70,50,20,.10); }
+.scene img { width: 100%; height: 100%; object-fit: cover; min-height: 460px; }
+.scene .text { padding: 48px 48px 40px; display: flex; flex-direction: column; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+.pill { font: 500 .875rem var(--sans); padding: .5em 1em; border-radius: 999px; border: 1px solid var(--line); color: var(--soil); background: transparent; }
+.pill.on { background: var(--moss); color: var(--linen); border-color: var(--moss); }
+.steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 12px; font-size: .9875rem; }
+.steps li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--oat); color: var(--wicker); font: 400 1rem var(--serif); }
+.steps b { color: var(--bark); font-weight: 600; }
+.cost { margin-top: auto; padding-top: 24px; font-size: .9375rem; color: var(--dust); }
+
+/* ---------- conversation starters on a wool blanket ---------- */
+.wool { position: relative; }
+.wool::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: url("images/moodboard/web/blanket.jpg") center / cover; opacity: .55; }
+.wool::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(rgba(239,228,210,.55), rgba(239,228,210,.75)); }
+.wool > * { position: relative; z-index: 1; }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.note { background: var(--linen); border-radius: 6px; padding: 30px 28px 22px; box-shadow: 0 2px 4px rgba(60,40,20,.06), 0 14px 30px rgba(60,40,20,.10); display: flex; flex-direction: column; gap: 16px; }
+.note:nth-child(1) { transform: rotate(-1.2deg); } .note:nth-child(2) { transform: rotate(.8deg) translateY(10px); } .note:nth-child(3) { transform: rotate(-.6deg); }
+.note p { font: italic 400 1.25rem/1.45 var(--serif); color: var(--bark); margin: 0; }
+.note small { color: var(--dust); font-size: .875rem; }
+.note button { align-self: flex-start; margin-top: auto; font: 600 .875rem var(--sans); color: var(--moss); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .45em 1.1em; cursor: pointer; }
+.note button:hover { border-color: var(--moss); }
+
+/* ---------- held: hands + closing invitation ---------- */
+.closing { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.closing .photo { border-radius: 28px; overflow: hidden; aspect-ratio: 5/4; }
+.closing .photo img { width: 100%; height: 100%; object-fit: cover; }
+.btn-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: .85em 1.6em; border-radius: 999px; font: 500 1rem var(--sans); text-decoration: none; border: 1px solid var(--moss); }
+.btn-primary { background: var(--moss); color: var(--linen); }
+.btn-secondary { color: var(--moss); }
+
+/* ---------- design notes ---------- */
+.swatches { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.sw { width: 112px; font-size: .75rem; color: var(--dust); }
+.sw i { display: block; height: 72px; border-radius: 16px; margin-bottom: 8px; border: 1px solid #0000000f; }
+.textures { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 32px; }
+.textures img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+footer { padding: 48px 0 64px; color: var(--dust); font-size: .875rem; background: var(--linen); }
+
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: var(--bark); color: var(--linen); padding: 10px 18px; border-radius: 999px; font-size: .875rem; opacity: 0; transition: all .25s ease; pointer-events: none; z-index: 30; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 900px) {
+  :root { --fold: 32px; --section: 80px; }
+  .hero { height: 56vh; min-height: 400px; }
+  
+  .paths, .intro, .scene, .closing, .notes, .truths { grid-template-columns: 1fr; gap: 24px; }
+  .hero-copy { bottom: 64px; }
+  .scene img { min-height: 260px; }
+  .scene .text { padding: 28px; }
+  .note:nth-child(n) { transform: none; }
+  .textures { grid-template-columns: repeat(3, 1fr); }
+  .nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .sky, .hero .dapple { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="exp">Style experiment: "Held". Open this page in a browser and scroll slowly.</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg>The Last Gift to Earth</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#">Learn <span class="caret"></span></a>
+          <ul class="dropdown"><li class="who">For individuals &amp; families</li><li><a href="#">What is green burial?</a></li><li><a href="#">Compare the options</a></li><li><a href="#">Costs</a></li><li><a href="#">Find a provider</a></li></ul></li>
+        <li><a href="#">Host a session <span class="caret"></span></a>
+          <ul class="dropdown"><li class="who">For organizations</li><li><a href="#">How a session works</a></li><li><a href="#">What's in the toolkit</a></li><li><a href="#">Session agenda</a></li></ul></li>
+        <li><a href="#">About</a></li>
+        <li><a class="btn-toolkit" href="#">Get the toolkit ↗</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- 1. Lying down, looking up -->
+<section class="hero" aria-label="Looking up through the trees">
+  <div class="sky" role="img" aria-label="Sunlight through a forest canopy, seen from below"></div>
+  <div class="dapple"></div>
+  <div class="hero-copy"><div class="wrap">
+    <h1>A greener way to say goodbye</h1>
+    <p>One day we'll all return to the earth. We can choose to do it gently, and leave something good behind.</p>
+  </div></div>
+</section>
+
+<!-- 2. The blanket tucks in, carrying the two paths -->
+<section class="tuck">
+  <div class="wrap">
+    <p class="begin">Where would you like to begin?</p>
+    <div class="paths">
+      <a class="path" href="#"><div class="body"><span class="who">For individuals &amp; families</span><span class="title">I want to learn</span><p class="desc">Curious about green burial, or want to help your family plan ahead.</p><span class="go"><i>›</i>Start learning</span></div></a>
+      <a class="path" href="#"><div class="body"><span class="who">For organizations</span><span class="title">I want to host a session</span><p class="desc">Run a free 45-minute session with our ready-made toolkit.</p><span class="go"><i>›</i>See the toolkit</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. A letter -->
+<section style="padding: 0 0 var(--section)">
+  <div class="wrap intro">
+    <div class="photo"><img src="images/moodboard/web/hands.jpg" alt="An older hand held by a younger hand, resting on a knitted blanket"></div>
+    <div class="letter">
+      <span class="label">Why we're here</span>
+      <p>Most of us never talk about what happens after we die. And when the time comes, families often have only a few days to decide, so they choose whatever is offered first.</p>
+      <p>We're a group of students who learned there are gentler, greener ways to say goodbye. We made this site so you can learn about them early, and talk about them with the people you love.</p>
+      <p class="sign">— The Last Gift to Earth team, UC San Diego</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The forest floor: the problem, told gently -->
+<section class="floor">
+  <div class="bg" role="img" aria-label="Moss, ferns, and small white flowers on a forest floor"></div>
+  <div class="wrap">
+    <span class="label">The problem</span>
+    <h2>Why traditional burial and cremation harm the planet</h2>
+    <p class="intro-line">Most of us picture returning to the earth. But the way we usually bury or cremate our loved ones keeps that from happening.</p>
+    <div class="truths">
+      <div class="truth">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M22 6c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19Z"/><path d="M17 27a5 5 0 0 0 5 5"/></svg>
+        <div><h4>Soil pollution</h4><p>A conventional burial puts embalming chemicals, concrete, and metal into the ground, every year.</p></div>
+      </div>
+      <div class="truth">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 30h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16Z"/><path d="M16 36h12"/></svg>
+        <div><h4>Air emissions</h4><p>Cremation burns a lot of fuel and releases emissions into the air we share, including mercury.</p></div>
+      </div>
+      <div class="truth">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="9" y="14" width="26" height="18" rx="2"/><path d="M9 20h26M15 14v-3h14v3"/></svg>
+        <div><h4>Unnecessary extras</h4><p>Embalming and concrete burial vaults are usually not required by law. They just became the habit.</p></div>
+      </div>
+      <div class="truth">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="22" cy="23" r="13"/><path d="M22 15v8l5 4M18 6h8"/></svg>
+        <div><h4>Rushed decisions</h4><p>Families often decide within a few days, while grieving, so they choose the default.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. A question to sit with -->
+<section class="folded cream question">
+  <div class="wrap">
+    <span class="label">A question to sit with</span>
+    <p class="q">If your last gift could return something to the earth, what would you want it to be?</p>
+    <div class="chips" role="group" aria-label="Choose an answer">
+      <button class="chip" data-a="garden" aria-pressed="false">A garden</button>
+      <button class="chip" data-a="forest" aria-pressed="false">A forest or meadow</button>
+      <button class="chip" data-a="ocean" aria-pressed="false">The ocean</button>
+      <button class="chip" data-a="unsure" aria-pressed="false">I'm not sure yet</button>
+    </div>
+    <p class="answer" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 6. One option, shown as a quiet scene -->
+<section class="folded oat">
+  <div class="wrap">
+    <span class="label">Your options</span>
+    <h2 style="margin-bottom:40px">Compare burial and cremation options</h2>
+    <div class="scene">
+      <img src="images/moodboard/web/wicker-forest.jpg" alt="A wicker casket lined with a cream blanket, resting on moss in a woodland">
+      <div class="text">
+        <div class="pills"><span class="pill">Burial</span><span class="pill">Cremation</span><span class="pill on">Natural burial</span><span class="pill">Composting</span><span class="pill">Water cremation</span><span class="pill">Eco urns</span></div>
+        <h3>Rest in a meadow, not a monument</h3>
+        <p>Imagine a resting place where wildflowers grow and your grandchildren can follow a forest path to visit you.</p>
+        <ol class="steps">
+          <li><span><b>No embalming.</b> Cared for without chemicals.</span></li>
+          <li><span><b>A simple shroud or basket.</b> Wicker, wood, bamboo, or a wool blanket.</span></li>
+          <li><span><b>No concrete vault.</b> Returned straight to the earth.</span></li>
+          <li><span><b>Marked by nature.</b> A stone, a plant, or a tree.</span></li>
+        </ol>
+        <p class="cost">Typical cost: about $2,000–5,000 in total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Conversation starters, laid on a wool blanket -->
+<section class="folded wool" style="background: var(--oat)">
+  <div class="wrap">
+    <span class="label">Start the conversation</span>
+    <h2>Not sure how to bring it up? Try one of these.</h2>
+    <p style="max-width:34em">Copy a line and use it at dinner, on a walk, or in a message to someone you love.</p>
+    <div class="notes">
+      <div class="note"><small>With a parent or grandparent</small><p>"I learned something interesting today about green burial. Have you ever thought about what you'd want?"</p><button data-copy>Copy</button></div>
+      <div class="note"><small>About your own wishes</small><p>"I don't want you to have to guess for me someday. Can I tell you what I'd want?"</p><button data-copy>Copy</button></div>
+      <div class="note"><small>Something lighter</small><p>"Did you know you can be buried under a tree instead of a headstone? I kind of love that idea."</p><button data-copy>Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Closing -->
+<section class="folded linen">
+  <div class="wrap closing">
+    <div class="photo"><img src="images/moodboard/web/forest-floor.jpg" alt="Morning light on a mossy forest floor"></div>
+    <div>
+      <h2>Bring this conversation to your community</h2>
+      <p>Our free toolkit has everything you need to host a gentle, 45-minute session at a retirement home, a hospice, a school, or around your own kitchen table.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="#">Get the free toolkit ↗</a><a class="btn btn-secondary" href="#">Learn more first</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Design notes -->
+<section class="folded cream">
+  <div class="wrap">
+    <h2>What makes it feel "held"</h2>
+    <div class="letter" style="font-size:1.1rem;max-width:40em">
+      <p>You start by lying down and looking up through the trees. Then a soft, blanket-colored layer tucks in over the top, and each section after that folds over the one before it with a rounded edge. The words speak to you like a letter, the photos are close and tactile, and the only movement is sunlight drifting through the leaves.</p>
+    </div>
+    <div class="textures">
+      <img src="images/moodboard/web/canopy.jpg" alt="Canopy">
+      <img src="images/moodboard/web/blanket.jpg" alt="Wool blanket">
+      <img src="images/moodboard/web/wicker-weave.jpg" alt="Wicker weave">
+      <img src="images/moodboard/web/forest-floor.jpg" alt="Forest floor">
+      <img src="images/moodboard/web/hands.jpg" alt="Hands">
+      <img src="images/moodboard/web/wicker-forest.jpg" alt="Wicker basket in the forest">
+    </div>
+    <div class="swatches">
+      <div class="sw"><i style="background:#F7F0E4"></i>Blanket<br><b>#F7F0E4</b></div>
+      <div class="sw"><i style="background:#EFE4D2"></i>Wool<br><b>#EFE4D2</b></div>
+      <div class="sw"><i style="background:#3E5634"></i>Leaf<br><b>#3E5634</b></div>
+      <div class="sw"><i style="background:#6B8455"></i>Fern<br><b>#6B8455</b></div>
+      <div class="sw"><i style="background:#8C6434"></i>Wicker<br><b>#8C6434</b></div>
+      <div class="sw"><i style="background:#D3A464"></i>Sunlight<br><b>#D3A464</b></div>
+      <div class="sw"><i style="background:#3A3027"></i>Bark<br><b>#3A3027</b></div>
+      <div class="sw"><i style="background:#5E5246"></i>Soil<br><b>#5E5246</b></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">The Last Gift to Earth · Created by UC San Diego students in SYN 100 · Some images are AI-generated.</div></footer>
+<div class="toast" role="status">Copied. Now go start that conversation.</div>
+
+<script>
+const answers = {
+  garden: 'Human composting turns the body into rich soil your family can use to plant a tree or a garden. <a href="#">Learn about composting</a>',
+  forest: 'A natural burial lets you rest in the land itself, often in places protected for good. <a href="#">Learn about natural burial</a>',
+  ocean: 'A biodegradable urn can return ashes gently to the sea. <a href="#">Learn about eco urns</a>',
+  unsure: "That's okay. Most people haven't thought about it yet. <a href=\"#\">Compare all the options</a>"
+};
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+  document.querySelector(".answer").innerHTML = answers[c.dataset.a];
+}));
+const toast = document.querySelector(".toast");
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const text = b.parentElement.querySelector("p").textContent.replace(/^"|"$/g, "");
+  try { await navigator.clipboard.writeText(text); } catch (_) {}
+  b.textContent = "Copied"; toast.classList.add("show");
+  setTimeout(() => { toast.classList.remove("show"); b.textContent = "Copy"; }, 1800);
+}));
+</script>
+</body>
+</html>

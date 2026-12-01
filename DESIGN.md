@@ -1,169 +1,101 @@
-# The Last Gift to Earth: Design System
+# The Last Gift to Earth: Design System ("Held")
 
-Design reference for the toolkit website. All values come from `style-guide.html` and match the team's Canva poster (vintage botanical, off-white paper, deep olive type).
+Design reference for the website. The live preview of this style is `style-guide-v3.html`. The previous "Field guide" style (Fraunces, olive, botanical prints) is on the `main` branch in git.
 
-**Mood:** calm, warm, natural, respectful. The topic is death, so the design should feel gentle and hopeful, never clinical or dark.
+**The feeling:** at the end of life, wrapped in a blanket, lying in a wicker basket, set down in the forest. Every page should feel held: soft, warm, close, and calm. Never clinical, never dark, never cartoonish.
+
+**How the pages express it**
+1. **Look up through the trees.** The home page opens on a full-width canopy photo, seen from below. Inner pages open on a shorter photo band.
+2. **The blanket tucks in.** A cream panel with a faint wool texture overlaps the bottom of the photo with a rounded top edge (`.tuck`).
+3. **Layers fold over each other.** Where the background color changes, the next section overlaps the one before it with a rounded top edge and a soft shadow, like blankets laid on top of each other (`--fold`).
+4. **The forest floor.** The "problem" content sits on the forest-floor photo with a dark warm overlay (`.floor`). Each closing invitation sits on the same photo (`.cta-band`).
+5. **Gentle words.** Headings and lead text use a light serif, like a letter. Small labels are plain sentence case in wicker brown, never ALL CAPS.
 
 ---
 
-## 1. Color Palette
+## 1. Color palette
 
-| Token | Hex | Use |
-|---|---|---|
-| `--color-bg` | `#F1EFEB` | Page background (paper) |
-| `--color-surface` | `#FAF9F6` | Cards, tables, stat boxes |
-| `--color-heading` | `#3C4922` | Headings, primary buttons, table headers, CTA band |
-| `--color-text` | `#3A3F33` | Body text |
-| `--color-muted` | `#6F7464` | Captions, small text, secondary info |
-| `--color-leaf` | `#6B8A3E` | Links, eyebrow labels, card numbers, timeline dots, checkboxes |
-| `--color-sage` | `#C9D2B4` | Borders, dividers, default tags, timeline line |
-| `--color-blossom` | `#C98A9A` | Accent: quote border, "Optional" tag |
-| `--color-lavender` | `#9C8FC4` | Accent: tags only |
-| `--color-sun` | `#E3C44E` | Accent: tags only |
+| Token | Hex | Name | Use |
+|---|---|---|---|
+| `--color-bg` | `#F7F0E4` | Blanket | Page background |
+| `--color-surface` | `#FBF7F0` | Linen | Cards, header, dropdowns |
+| `--color-tint` | `#EFE4D2` | Wool | Alternate sections, soft fills |
+| `--color-ink` | `#3A3027` | Bark | Headings |
+| `--color-text` | `#54493E` | Soil | Body text |
+| `--color-muted` | `#776A5C` | Dust | Captions, small text |
+| `--color-heading` | `#3E5634` | Leaf | Primary buttons, active nav, UI accents |
+| `--color-leaf` | `#4F6B3F` | Fern | Links |
+| `--color-wicker` | `#8C6434` | Wicker | Small labels (eyebrows, kickers), numbers |
+| `--color-sun` | `#D3A464` | Sunlight | Icons and quote lines on dark photos, hover borders, progress bar |
+| `--color-sage` | `#E3D5BF` | Line | Borders and dividers |
+| `--color-blossom` / `--color-lavender` | `#E3BFB2` / `#B9AECB` | Accents | Tags and folder tabs only |
+
+Footer: `#2F2A22` with cream text. Dark photo overlays: `rgba(34,30,22,.55–.88)`.
 
 **Rules**
-- Olive (`--color-heading`) is the main brand color. Use leaf green for interactive and secondary accents.
-- Pink, lavender and yellow are small accents only (tags, a quote border). Never use them for large areas or body text.
-- Accent tags use the color mixed 35–40% with white: `color-mix(in srgb, var(--color-blossom) 35%, white)`.
-- On olive backgrounds (CTA band, primary button), text uses `--color-bg`.
+- Leaf green is the only strong color. Use it for things people click.
+- Sunlight is for dark backgrounds only. It is not dark enough for text on cream.
+- The cost chart keeps its own validated colors: greener `#4F6B3F`, traditional `#8E6FB0`.
 
 ---
 
 ## 2. Typography
 
-### Fonts
-| Role | Font | Source |
-|---|---|---|
-| Headings, display numbers | **Fraunces**, fallback Georgia, serif | Google Fonts |
-| Body, UI, labels | **Open Sans**, fallback system-ui, sans-serif | Google Fonts |
-
-Google Fonts link (only the families the final site needs):
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-```
-
-### Fraunces settings (what gives the soft retro look)
-- Weight: **800**
-- `font-variation-settings: "SOFT" 100, "WONK" 1;` (rounded terminals plus quirky letterforms)
-- Line height **1.1**, letter spacing **0.01em**
-
-### Type scale
-Base **18px**, ratio **1.333** (perfect fourth).
-
-| Style | Size | Font | Notes |
+| Role | Font | Size | Weight |
 |---|---|---|---|
-| H1 | ~57px (`--fs-h1`) | Fraunces 800 | Hero title only |
-| H2 | ~43px (`--fs-h2`) | Fraunces 800 | Section titles; stat numbers |
-| H3 | ~32px (`--fs-h3`) | Fraunces 800 | Sub-sections; card numbers |
-| H4 | 24px (`--fs-h4`) | Fraunces 800 | Card titles |
-| Body | 18px (`--fs-body`) | Open Sans 400 | Line height 1.6, max width 65ch |
-| Hero lead | ~21px (body × 1.15) | Open Sans 400 | Paragraph under the hero title |
-| Small | ~14px (`--fs-small`) | Open Sans 400 | Captions, card descriptions, table cells; color muted |
-| Eyebrow | ~14px | Open Sans 700 | UPPERCASE, letter spacing 0.14em, leaf green |
-| Button | 18px | Open Sans 600 | |
+| H1 | Newsreader | clamp(2.5rem, 5vw, 3.9rem) | 300 |
+| H2 | Newsreader | clamp(1.9rem, 3.2vw, 2.55rem) | 400 |
+| H3 | Newsreader | 1.3rem | 400 |
+| Lead text | Newsreader | 1.3rem | 300 |
+| Quotes, reflection question | Newsreader italic | 1.2–2.5rem | 300–400 |
+| Body | Source Sans 3 | 17px, line-height 1.7 | 400 |
+| Labels (eyebrow, kicker) | Source Sans 3 | 0.94rem, sentence case, wicker | 500 |
+| Buttons, nav | Source Sans 3 | 1rem | 500 |
 
-Links: leaf green, underlined, `text-underline-offset: 3px`.
+Keep body text columns under about 75 characters.
 
 ---
 
-## 3. Shape & Spacing
+## 3. Shape and space
 
-| Token | Value |
+- Card radius `--radius: 20px`; large panels 26–32px; photos 28px.
+- Fold radius `--fold: 48px` (28px on phones).
+- Section padding 104px (72px on phones).
+- Buttons are pills with a 1px border. No lift on hover.
+- Shadows are warm and soft: `rgba(60,40,20,.06–.14)`.
+
+---
+
+## 4. Images
+
+All in `images/moodboard/web/` (AI-generated; originals are in `images/moodboard/`).
+
+| File | Where |
 |---|---|
-| `--radius` | `14px` (cards, swatches, table, quote) |
-| Pill radius | `999px` (buttons, tags) |
-| CTA band radius | `--radius × 1.5` (21px) |
-| Section padding | `56px 64px` desktop, `40px 24px` mobile |
-| Card padding | `24px` |
-| Grid gap | `20px` (cards, stats) |
-| Card hover shadow | `0 10px 30px rgba(60,73,34,.12)` |
+| `canopy.jpg` | Home hero |
+| `blanket.jpg` | Wool texture under the tucked panels and the Plan ahead section |
+| `wicker-forest.jpg` | Home: "What is green burial?" |
+| `forest-floor.jpg` | Learn hero, "problem" bands, closing invitations |
+| `wicker-weave.jpg` | Host hero |
+| `hands.jpg` | About hero |
 
-Section dividers: `1px dashed var(--color-sage)`.
-
----
-
-## 4. Components
-
-**Buttons** (pill, 2px olive border, padding `0.8em 1.5em`, lifts 2px on hover)
-- Primary: olive fill, paper text. For the main action, "Open the toolkit ↗".
-- Secondary: transparent, olive text and border.
-- On the olive CTA band, the primary button inverts (paper fill, olive text).
-
-**Tags:** pill, `4px 12px`, small 600 weight. Default sage background with olive text; pink, purple or yellow variants for labels like Optional, Print, New.
-
-**Toolkit cards:** surface background, sage border, radius 14px. Content top to bottom: folder number (Fraunces, H3 size, leaf green), title (H4), description (small), link at the bottom ("Open folder ↗"). Hover: lift 3px plus shadow. Grid: `repeat(auto-fill, minmax(260px, 1fr))`.
-
-**Stats:** three boxes, centered, big Fraunces number (H2 size) with a small caption underneath.
-
-**Timeline (session plan):** 3px sage line on the left with leaf-green dots (15px, paper-colored ring). Two columns: time (110px, bold olive) and title (H4-ish, body × 1.15) with a small description.
-
-**Checklist:** 20px checkbox in leaf green (`accent-color`), sage divider between rows. Checked items are struck through and muted. Saves progress in the browser.
-
-**Table:** olive header row with paper text, small text, sage row borders, surface background.
-
-**Quote:** 4px blossom-pink left border, surface background, italic, body × 1.1.
-
-**FAQ (details/summary):** sage bottom border, olive 600 question, "+" / "–" indicator on the right.
-
-**CTA band:** olive background, paper text, centered, 48px padding.
+Because these images are AI-generated, don't caption them as real places or people.
 
 ---
 
-## 5. Imagery
+## 5. Components
 
-- Vintage botanical illustrations (leaves, wildflowers) frame the hero: one strip along the top edge and a larger cluster along the bottom.
-- PNGs with transparent backgrounds, full width, decorative only (`alt=""`).
-- Current files are cropped from `images/What is Green Burial.png` (1080px wide), with the background removed and soft fades at the crop edges. `botanical-top.png` is 1080×255 and `botanical-bottom.png` is 1080×450.
-- **Possible upgrade:** for the sharpest result on large screens, export the plants alone from Canva at 2× (2160px wide, transparent, no text) and replace the files, keeping the same names.
-
----
-
-## 6. CSS Tokens (copy into `style.css`)
-
-```css
-:root {
-  /* Colors */
-  --color-bg:       #F1EFEB;
-  --color-surface:  #FAF9F6;
-  --color-heading:  #3C4922;
-  --color-text:     #3A3F33;
-  --color-muted:    #6F7464;
-  --color-leaf:     #6B8A3E;
-  --color-sage:     #C9D2B4;
-  --color-blossom:  #C98A9A;
-  --color-lavender: #9C8FC4;
-  --color-sun:      #E3C44E;
-
-  /* Fonts */
-  --font-heading: "Fraunces", Georgia, serif;
-  --font-body:    "Open Sans", system-ui, sans-serif;
-  --heading-soft: 100;
-  --heading-wonk: 1;
-  --heading-weight: 800;
-
-  /* Type scale */
-  --base-size: 18px;
-  --ratio: 1.333;
-  --fs-small: calc(var(--base-size) / var(--ratio));
-  --fs-body:  var(--base-size);
-  --fs-h4:    calc(var(--base-size) * var(--ratio));
-  --fs-h3:    calc(var(--fs-h4) * var(--ratio));
-  --fs-h2:    calc(var(--fs-h3) * var(--ratio));
-  --fs-h1:    calc(var(--fs-h2) * var(--ratio));
-
-  /* Shape */
-  --radius: 14px;
-  --line-height: 1.6;
-}
-```
+- **Header:** solid linen bar, always visible. Learn and Host a session open dropdowns with an audience note. "Get the toolkit ↗" button on the right.
+- **Path cards** (home): text only. Audience label, title, one line, and a round arrow button.
+- **Truths** (`.truth`): thin line icon in sunlight plus a short title and sentence, on the forest floor.
+- **Reflection chips** (home): pick an answer, get a gentle suggestion with a link to the matching option on Learn.
+- **Conversation notes** (Learn, Plan ahead): slightly tilted paper notes on a wool background, with a Copy button.
+- **Folder tabs, cost chart, agenda, FAQ:** same structure as before, in the new palette.
 
 ---
 
-## 7. Accessibility
+## 6. Motion
 
-- Body text `#3A3F33` on `#F1EFEB` and olive `#3C4922` on `#F1EFEB` both pass WCAG AA contrast.
-- Don't use leaf green, sage or the accent colors for long body text.
-- Every link that opens Google Drive uses `target="_blank" rel="noopener"` and the ↗ symbol.
-- Keep a visible focus outline on buttons and links for keyboard users.
+- The only ambient motion is on the home hero: the canopy slowly breathes and dappled light drifts.
+- Sections fade in gently (opacity only).
+- Everything stops when the visitor has "reduce motion" turned on.

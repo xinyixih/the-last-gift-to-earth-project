@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -16,7 +16,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html">The Last Gift <span>to Earth</span></a>
+    <a class="brand" href="index.html">The Last Gift to Earth</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
     </button>
@@ -48,6 +48,7 @@
           </ul>
         </li>
         <li><a href="about.html">About</a></li>
+        <li><a class="btn-toolkit" href="https://drive.google.com/drive/folders/17anD-PNkpwHYb8sk7NjaiAcMlj1EhDrj" target="_blank" rel="noopener">Get the toolkit ↗</a></li>
       </ul>
     </nav>
   </div>
@@ -55,26 +56,31 @@
 </header>
 <main id="main">
 
+
   <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow">For individuals &amp; families</p>
-      <h1>Learn about green burial</h1>
-      <p class="lead">What happens to our bodies after we die affects the planet. Here's what to know about your options, and how to plan ahead for yourself or someone you love.</p>
+    <div class="page-photo" style="--photo:url('images/moodboard/web/forest-floor.jpg')" aria-hidden="true"></div>
+    <div class="page-tuck tuck">
+      <div class="container">
+        <p class="eyebrow">For individuals &amp; families</p>
+        <h1>Learn about green burial</h1>
+        <p class="lead">What happens to our bodies after we die affects the planet. Here's what to know about your options, and how to plan ahead for yourself or someone you love.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="why">
+  <section class="floor" id="why">
+    <div class="floor-bg" role="img" aria-label="Moss, ferns, and small white flowers on a forest floor"></div>
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">The problem</p>
         <h2>Why traditional burial and cremation harm the planet</h2>
         <p>Most people never think about what happens to their body after death. When the time comes, families often have only a few days to decide, so they choose the default: conventional burial or cremation.</p>
       </div>
-      <div class="cards cards-4">
-        <div class="card reveal"><h3>Soil pollution</h3><p>Conventional burial puts embalming chemicals, concrete, and metal into the ground every year.</p></div>
-        <div class="card reveal"><h3>Air emissions</h3><p>Cremation uses a lot of fuel and releases emissions, including mercury.</p></div>
-        <div class="card reveal"><h3>Unnecessary extras</h3><p>Embalming and burial vaults are usually not required by law. They became common practice over time.</p></div>
-        <div class="card reveal"><h3>Rushed decisions</h3><p>Families often decide within a few days, so they choose the default.</p></div>
+      <div class="truths">
+        <div class="truth reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M22 6c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19Z"/><path d="M17 27a5 5 0 0 0 5 5"/></svg><div><h3>Soil pollution</h3><p>Conventional burial puts embalming chemicals, concrete, and metal into the ground every year.</p></div></div>
+        <div class="truth reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 30h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16Z"/><path d="M16 36h12"/></svg><div><h3>Air emissions</h3><p>Cremation uses a lot of fuel and releases emissions, including mercury.</p></div></div>
+        <div class="truth reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="9" y="14" width="26" height="18" rx="2"/><path d="M9 20h26M15 14v-3h14v3"/></svg><div><h3>Unnecessary extras</h3><p>Embalming and burial vaults are usually not required by law. They became common practice over time.</p></div></div>
+        <div class="truth reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="22" cy="23" r="13"/><path d="M22 15v8l5 4M18 6h8"/></svg><div><h3>Rushed decisions</h3><p>Families often decide within a few days, so they choose the default.</p></div></div>
       </div>
     </div>
   </section>
@@ -90,25 +96,25 @@
       <div class="folder reveal" data-tabs>
         <div class="folder-tabs" role="tablist" aria-label="Burial and cremation options">
           <span class="tab-group-label" aria-hidden="true">Traditional</span>
-          <button class="folder-tab tab-muted" role="tab" id="tab-conventional" aria-controls="panel-conventional" aria-selected="false" tabindex="-1"><span aria-hidden="true">🪦</span> Burial</button>
-          <button class="folder-tab tab-muted" role="tab" id="tab-traditional-cremation" aria-controls="panel-traditional-cremation" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔥</span> Cremation</button>
+          <button class="folder-tab tab-muted" role="tab" id="tab-conventional" aria-controls="panel-conventional" aria-selected="false" tabindex="-1">Burial</button>
+          <button class="folder-tab tab-muted" role="tab" id="tab-traditional-cremation" aria-controls="panel-traditional-cremation" aria-selected="false" tabindex="-1">Cremation</button>
           <span class="tab-group-label green" aria-hidden="true">Greener</span>
-          <button class="folder-tab tab-sage" role="tab" id="tab-natural" aria-controls="panel-natural" aria-selected="true" tabindex="0"><span aria-hidden="true">🌳</span> Natural burial</button>
-          <button class="folder-tab tab-sun" role="tab" id="tab-composting" aria-controls="panel-composting" aria-selected="false" tabindex="-1"><span aria-hidden="true">🌱</span> Composting</button>
-          <button class="folder-tab tab-lavender" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="false" tabindex="-1"><span aria-hidden="true">💧</span> Water cremation</button>
-          <button class="folder-tab tab-blossom" role="tab" id="tab-urns" aria-controls="panel-urns" aria-selected="false" tabindex="-1"><span aria-hidden="true">🌸</span> Eco urns</button>
-          <button class="folder-tab tab-leaf" role="tab" id="tab-cremation" aria-controls="panel-cremation" aria-selected="false" tabindex="-1"><span aria-hidden="true">♻️</span> Cleaner cremation</button>
+          <button class="folder-tab tab-sage" role="tab" id="tab-natural" aria-controls="panel-natural" aria-selected="true" tabindex="0">Natural burial</button>
+          <button class="folder-tab tab-sun" role="tab" id="tab-composting" aria-controls="panel-composting" aria-selected="false" tabindex="-1">Composting</button>
+          <button class="folder-tab tab-lavender" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="false" tabindex="-1">Water cremation</button>
+          <button class="folder-tab tab-blossom" role="tab" id="tab-urns" aria-controls="panel-urns" aria-selected="false" tabindex="-1">Eco urns</button>
+          <button class="folder-tab tab-leaf" role="tab" id="tab-cremation" aria-controls="panel-cremation" aria-selected="false" tabindex="-1">Cleaner cremation</button>
         </div>
         <div class="folder-panel panel-muted is-traditional" role="tabpanel" id="panel-conventional" aria-labelledby="tab-conventional" tabindex="0">
           <div class="panel-top">
             <div>
-              <p class="panel-kicker"><span aria-hidden="true">🪦</span> Conventional burial <span class="kicker-badge">Traditional</span></p>
+              <p class="panel-kicker">Conventional burial <span class="kicker-badge">Traditional</span></p>
               <h3 class="panel-title">The default most families choose</h3>
               <p class="panel-lead">It's what most of us picture: a polished casket, a concrete vault, a neatly mowed lawn. Many families choose it simply because no one told them there were other options, and they often have only a few days to decide.</p>
             </div>
             <figure class="panel-figure">
               <img src="images/green-options/conventional.jpg" alt="A conventional cemetery with headstones" loading="lazy" onerror="this.parentElement.classList.add('is-missing'); this.remove();">
-              <span class="figure-placeholder"><span aria-hidden="true">🪦</span>Image coming soon<code>images/green-options/conventional.jpg</code></span>
+              <span class="figure-placeholder">Image coming soon<code>images/green-options/conventional.jpg</code></span>
             </figure>
           </div>
             <div class="flow-wrap">
@@ -117,22 +123,22 @@
               <ol class="flow">
                 <li class="flow-step">
                   <span class="flow-num">1</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🧪</span><strong>Embalming</strong></span>
+                  <span class="flow-head"><strong>Embalming</strong></span>
                   <span>The body is preserved with embalming chemicals.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">2</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">⚰️</span><strong>A sealed casket</strong></span>
+                  <span class="flow-head"><strong>A sealed casket</strong></span>
                   <span>The body is placed in a casket, often made of metal or hardwood.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">3</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🧱</span><strong>A concrete vault</strong></span>
+                  <span class="flow-head"><strong>A concrete vault</strong></span>
                   <span>The casket is set inside a concrete vault in the ground.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">4</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🪦</span><strong>A lawn cemetery</strong></span>
+                  <span class="flow-head"><strong>A lawn cemetery</strong></span>
                   <span>The grave is marked with a headstone on a maintained lawn.</span>
                 </li>
               </ol>
@@ -156,13 +162,13 @@
         <div class="folder-panel panel-muted is-traditional" role="tabpanel" id="panel-traditional-cremation" aria-labelledby="tab-traditional-cremation" tabindex="0">
           <div class="panel-top">
             <div>
-              <p class="panel-kicker"><span aria-hidden="true">🔥</span> Cremation <span class="kicker-badge">Traditional</span></p>
+              <p class="panel-kicker">Cremation <span class="kicker-badge">Traditional</span></p>
               <h3 class="panel-title">Simpler, but not smoke-free</h3>
               <p class="panel-lead">Cremation feels simpler and takes up no land, which is why many families choose it. But the flame comes with a hidden cost for the air we all share.</p>
             </div>
             <figure class="panel-figure">
               <img src="images/green-options/traditional-cremation.jpg" alt="A crematory" loading="lazy" onerror="this.parentElement.classList.add('is-missing'); this.remove();">
-              <span class="figure-placeholder"><span aria-hidden="true">🔥</span>Image coming soon<code>images/green-options/traditional-cremation.jpg</code></span>
+              <span class="figure-placeholder">Image coming soon<code>images/green-options/traditional-cremation.jpg</code></span>
             </figure>
           </div>
             <div class="flow-wrap">
@@ -171,22 +177,22 @@
               <ol class="flow">
                 <li class="flow-step">
                   <span class="flow-num">1</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">📦</span><strong>Preparation</strong></span>
+                  <span class="flow-head"><strong>Preparation</strong></span>
                   <span>The body is placed in a container for cremation.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">2</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🔥</span><strong>High heat</strong></span>
+                  <span class="flow-head"><strong>High heat</strong></span>
                   <span>The body is cremated with flame at very high temperatures.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">3</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🦴</span><strong>Bones become ash</strong></span>
+                  <span class="flow-head"><strong>Bones become ash</strong></span>
                   <span>The remaining bones are processed into ash.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">4</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🏺</span><strong>Returned to family</strong></span>
+                  <span class="flow-head"><strong>Returned to family</strong></span>
                   <span>The ashes are returned to the family in an urn.</span>
                 </li>
               </ol>
@@ -209,13 +215,13 @@
         <div class="folder-panel panel-sage is-green" role="tabpanel" id="panel-natural" aria-labelledby="tab-natural" tabindex="0">
           <div class="panel-top">
             <div>
-              <p class="panel-kicker"><span aria-hidden="true">🌳</span> Natural burial</p>
+              <p class="panel-kicker">Natural burial</p>
               <h3 class="panel-title">Rest in a meadow, not a monument</h3>
               <p class="panel-lead">Imagine a resting place where wildflowers grow, birds sing, and your grandchildren can follow a forest path to visit you. Instead of rows of headstones and mowed lawns, a natural burial gently returns you to the land, and can even help protect that land for generations.</p>
             </div>
             <figure class="panel-figure">
               <img src="images/green-options/natural.jpg" alt="A natural burial ground with wildflowers and trees" loading="lazy" onerror="this.parentElement.classList.add('is-missing'); this.remove();">
-              <span class="figure-placeholder"><span aria-hidden="true">🌳</span>Image coming soon<code>images/green-options/natural.jpg</code></span>
+              <span class="figure-placeholder">Image coming soon<code>images/green-options/natural.jpg</code></span>
             </figure>
           </div>
             <div class="flow-wrap">
@@ -224,22 +230,22 @@
               <ol class="flow">
                 <li class="flow-step">
                   <span class="flow-num">1</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🕊️</span><strong>No embalming</strong></span>
+                  <span class="flow-head"><strong>No embalming</strong></span>
                   <span>The body is cared for without embalming chemicals.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">2</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🧺</span><strong>A simple shroud or casket</strong></span>
+                  <span class="flow-head"><strong>A simple shroud or casket</strong></span>
                   <span>Wrapped in a shroud or laid in a casket of wood, bamboo, or paper.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">3</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌾</span><strong>Buried without a vault</strong></span>
+                  <span class="flow-head"><strong>Buried without a vault</strong></span>
                   <span>Placed directly in the earth, with no concrete vault, so it can return naturally.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">4</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌳</span><strong>Marked by nature</strong></span>
+                  <span class="flow-head"><strong>Marked by nature</strong></span>
                   <span>A native stone, plants, or a tree marks the grave. Some burial grounds use GPS.</span>
                 </li>
               </ol>
@@ -263,13 +269,13 @@
         <div class="folder-panel panel-sun is-green" role="tabpanel" id="panel-composting" aria-labelledby="tab-composting" tabindex="0">
           <div class="panel-top">
             <div>
-              <p class="panel-kicker"><span aria-hidden="true">🌱</span> Human composting</p>
+              <p class="panel-kicker">Human composting</p>
               <h3 class="panel-title">Become the garden</h3>
               <p class="panel-lead">What if the last gift you gave your family was a garden? With human composting, the body gently becomes rich, living soil. Your loved ones can take some home to plant a tree in the backyard, grow the roses you always loved, and watch something new bloom every spring, or donate it to help restore conservation land.</p>
             </div>
             <figure class="panel-figure">
               <img src="images/green-options/composting.jpg" alt="Hands holding rich soil with a young plant" loading="lazy" onerror="this.parentElement.classList.add('is-missing'); this.remove();">
-              <span class="figure-placeholder"><span aria-hidden="true">🌱</span>Image coming soon<code>images/green-options/composting.jpg</code></span>
+              <span class="figure-placeholder">Image coming soon<code>images/green-options/composting.jpg</code></span>
             </figure>
           </div>
             <div class="flow-wrap">
@@ -278,22 +284,22 @@
               <ol class="flow">
                 <li class="flow-step">
                   <span class="flow-num">1</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌾</span><strong>Laid in a vessel</strong></span>
+                  <span class="flow-head"><strong>Laid in a vessel</strong></span>
                   <span>The body is placed in a vessel with wood chips, alfalfa, and other plant materials.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">2</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🦠</span><strong>Nature does the work</strong></span>
+                  <span class="flow-head"><strong>Nature does the work</strong></span>
                   <span>Over about 30 to 45 days, natural microbes turn everything into soil.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">3</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">⏳</span><strong>The soil rests</strong></span>
+                  <span class="flow-head"><strong>The soil rests</strong></span>
                   <span>The new soil cures for a few more weeks.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">4</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌷</span><strong>Back to the earth</strong></span>
+                  <span class="flow-head"><strong>Back to the earth</strong></span>
                   <span>Families take soil home for a garden or tree, or donate it to conservation land.</span>
                 </li>
               </ol>
@@ -317,13 +323,13 @@
         <div class="folder-panel panel-lavender is-green" role="tabpanel" id="panel-water" aria-labelledby="tab-water" tabindex="0">
           <div class="panel-top">
             <div>
-              <p class="panel-kicker"><span aria-hidden="true">💧</span> Water cremation</p>
+              <p class="panel-kicker">Water cremation</p>
               <h3 class="panel-title">As gentle as water</h3>
               <p class="panel-lead">If cremation feels right for your family but the thought of fire doesn't, water cremation offers a softer path. Warm water does the work that flame would, and your family still receives ashes to keep close, scatter somewhere meaningful, or place in a biodegradable urn.</p>
             </div>
             <figure class="panel-figure">
               <img src="images/green-options/water.jpg" alt="Calm water" loading="lazy" onerror="this.parentElement.classList.add('is-missing'); this.remove();">
-              <span class="figure-placeholder"><span aria-hidden="true">💧</span>Image coming soon<code>images/green-options/water.jpg</code></span>
+              <span class="figure-placeholder">Image coming soon<code>images/green-options/water.jpg</code></span>
             </figure>
           </div>
             <div class="flow-wrap">
@@ -332,22 +338,22 @@
               <ol class="flow">
                 <li class="flow-step">
                   <span class="flow-num">1</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">💧</span><strong>Water, not fire</strong></span>
+                  <span class="flow-head"><strong>Water, not fire</strong></span>
                   <span>The body is placed in a chamber with water and an alkaline solution.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">2</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌡️</span><strong>Gentle heat</strong></span>
+                  <span class="flow-head"><strong>Gentle heat</strong></span>
                   <span>Heat breaks down the soft tissue. No flame is used.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">3</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🦴</span><strong>Bones become ash</strong></span>
+                  <span class="flow-head"><strong>Bones become ash</strong></span>
                   <span>The remaining bones are processed into ash.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">4</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🏺</span><strong>Returned to family</strong></span>
+                  <span class="flow-head"><strong>Returned to family</strong></span>
                   <span>Just like flame cremation, usually with somewhat more ash.</span>
                 </li>
               </ol>
@@ -371,13 +377,13 @@
         <div class="folder-panel panel-blossom is-green" role="tabpanel" id="panel-urns" aria-labelledby="tab-urns" tabindex="0">
           <div class="panel-top">
             <div>
-              <p class="panel-kicker"><span aria-hidden="true">🌸</span> Biodegradable urns</p>
+              <p class="panel-kicker">Biodegradable urns</p>
               <h3 class="panel-title">Let ashes become part of something living</h3>
               <p class="panel-lead">Already planning a cremation? You can still choose a greener goodbye. Instead of sitting on a shelf, ashes in a biodegradable urn return to nature: buried in the garden beneath a young tree, or released into the sea during a quiet family ceremony.</p>
             </div>
             <figure class="panel-figure">
               <img src="images/green-options/urns.jpg" alt="A biodegradable urn made of natural materials" loading="lazy" onerror="this.parentElement.classList.add('is-missing'); this.remove();">
-              <span class="figure-placeholder"><span aria-hidden="true">🌸</span>Image coming soon<code>images/green-options/urns.jpg</code></span>
+              <span class="figure-placeholder">Image coming soon<code>images/green-options/urns.jpg</code></span>
             </figure>
           </div>
             <div class="flow-wrap">
@@ -386,22 +392,22 @@
               <ol class="flow">
                 <li class="flow-step">
                   <span class="flow-num">1</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🔥</span><strong>Cremation first</strong></span>
+                  <span class="flow-head"><strong>Cremation first</strong></span>
                   <span>The body is cremated, with flame or with water.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">2</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🏺</span><strong>A natural urn</strong></span>
+                  <span class="flow-head"><strong>A natural urn</strong></span>
                   <span>Ashes are placed in an urn made of paper, bamboo, or salt.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">3</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌊</span><strong>Bury or release</strong></span>
+                  <span class="flow-head"><strong>Bury or release</strong></span>
                   <span>The urn is buried in soil or placed gently in water.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">4</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌿</span><strong>Back to nature</strong></span>
+                  <span class="flow-head"><strong>Back to nature</strong></span>
                   <span>Over time the urn breaks down, releasing the ashes into the earth or ocean.</span>
                 </li>
               </ol>
@@ -425,13 +431,13 @@
         <div class="folder-panel panel-leaf is-green" role="tabpanel" id="panel-cremation" aria-labelledby="tab-cremation" tabindex="0">
           <div class="panel-top">
             <div>
-              <p class="panel-kicker"><span aria-hidden="true">♻️</span> Greener cremation</p>
+              <p class="panel-kicker">Greener cremation</p>
               <h3 class="panel-title">A cleaner flame</h3>
               <p class="panel-lead">If traditional cremation is what your family prefers, you can still ask for a greener version. Choosing a crematory that cleans its emissions, and pairing it with a biodegradable urn, makes a familiar choice a little lighter on the planet.</p>
             </div>
             <figure class="panel-figure">
               <img src="images/green-options/cremation.jpg" alt="Smoke-free sky over green trees" loading="lazy" onerror="this.parentElement.classList.add('is-missing'); this.remove();">
-              <span class="figure-placeholder"><span aria-hidden="true">♻️</span>Image coming soon<code>images/green-options/cremation.jpg</code></span>
+              <span class="figure-placeholder">Image coming soon<code>images/green-options/cremation.jpg</code></span>
             </figure>
           </div>
             <div class="flow-wrap">
@@ -440,22 +446,22 @@
               <ol class="flow">
                 <li class="flow-step">
                   <span class="flow-num">1</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🔥</span><strong>Cremation</strong></span>
+                  <span class="flow-head"><strong>Cremation</strong></span>
                   <span>The body is cremated with flame.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">2</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌬️</span><strong>Cleaner air</strong></span>
+                  <span class="flow-head"><strong>Cleaner air</strong></span>
                   <span>Some crematories use filters and scrubbers to reduce emissions.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">3</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">⚡</span><strong>Heat reused</strong></span>
+                  <span class="flow-head"><strong>Heat reused</strong></span>
                   <span>Some crematories in Europe capture the heat and reuse it as energy.</span>
                 </li>
                 <li class="flow-step">
                   <span class="flow-num">4</span>
-                  <span class="flow-head"><span class="flow-icon" aria-hidden="true">🌸</span><strong>A greener urn</strong></span>
+                  <span class="flow-head"><strong>A greener urn</strong></span>
                   <span>Pair the ashes with a biodegradable urn.</span>
                 </li>
               </ol>
@@ -558,7 +564,7 @@
     </div>
   </section>
 
-  <section class="section tint" id="plan">
+  <section class="section tint wool" id="plan">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Plan ahead</p>
@@ -566,7 +572,7 @@
         <p>Knowing your options early, and talking about them with your family, makes these decisions easier and more meaningful.</p>
       </div>
       <!-- TODO (team): pre-planning content to be added -->
-      <div class="cards cards-2">
+      <div class="plan-grid">
         <div class="card plan-card reveal">
           <span class="tag">For yourself</span>
           <h3>Planning your own arrangements</h3>
@@ -575,10 +581,16 @@
         <div class="card plan-card reveal">
           <span class="tag pink">For a parent or grandparent</span>
           <h3>Helping your family plan</h3>
-          <p>You may not be planning your own funeral, but one day you may help a parent or grandparent make these decisions. A simple way to start:</p>
-          <blockquote>"I learned something interesting today about green burial. Have you ever thought about what you'd want?"</blockquote>
+          <p>You may not be planning your own funeral, but one day you may help a parent or grandparent make these decisions. Start with one of the conversation starters below.</p>
           <p class="pending">More guidance coming soon.</p>
         </div>
+      </div>
+      <h3 class="reveal">Not sure how to bring it up? Try one of these.</h3>
+      <p class="reveal">Copy a line and use it at dinner, on a walk, or in a message to someone you love.</p>
+      <div class="notes">
+        <div class="note reveal"><small>With a parent or grandparent</small><p>"I learned something interesting today about green burial. Have you ever thought about what you'd want?"</p><button type="button" data-copy>Copy</button></div>
+        <div class="note reveal"><small>About your own wishes</small><p>"I don't want you to have to guess for me someday. Can I tell you what I'd want?"</p><button type="button" data-copy>Copy</button></div>
+        <div class="note reveal"><small>Something lighter</small><p>"Did you know you can be buried under a tree instead of a headstone? I kind of love that idea."</p><button type="button" data-copy>Copy</button></div>
       </div>
     </div>
   </section>
@@ -619,16 +631,18 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="cta-band reveal">
-        <h2>Host a session in your community</h2>
-        <p>Our free toolkit has everything you need to host a 45-minute session.</p>
-        <a class="btn btn-primary" href="host.html">Become a facilitator →</a>
+
+  <section class="section cta-section">
+    <div class="cta-band">
+      <h2>Host a session in your community</h2>
+      <p>Our free toolkit has everything you need to host a 45-minute session.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="host.html">Become a facilitator</a>
       </div>
     </div>
   </section>
 </main>
+<div class="toast" role="status" aria-live="polite"></div>
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>

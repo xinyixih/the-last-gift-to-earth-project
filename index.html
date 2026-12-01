@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -16,7 +16,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html">The Last Gift <span>to Earth</span></a>
+    <a class="brand" href="index.html">The Last Gift to Earth</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
     </button>
@@ -48,6 +48,7 @@
           </ul>
         </li>
         <li><a href="about.html">About</a></li>
+        <li><a class="btn-toolkit" href="https://drive.google.com/drive/folders/17anD-PNkpwHYb8sk7NjaiAcMlj1EhDrj" target="_blank" rel="noopener">Get the toolkit ↗</a></li>
       </ul>
     </nav>
   </div>
@@ -55,76 +56,95 @@
 </header>
 <main id="main">
 
-  <section class="hero">
-    <img class="botanical top" src="images/botanical-top.png" alt="">
-    <div class="container hero-inner">
-      <p class="eyebrow">Green burial &amp; end-of-life choices</p>
-      <h1>The Last Gift<br>to Earth</h1>
-      <p class="lead">Starting conversations about greener ways to say goodbye. Where would you like to begin?</p>
+  <section class="hero canopy" aria-label="Looking up through the trees">
+    <div class="sky" role="img" aria-label="Sunlight through a forest canopy, seen from below"></div>
+    <div class="dapple" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="container">
+        <h1>A greener way to say goodbye</h1>
+        <p>Most families never hear about greener options until it's too late to choose. We help people learn what's possible, and talk about it with the people they love.</p>
+      </div>
+    </div>
+  </section>
 
+  <section class="tuck home-paths">
+    <div class="container">
+      <p class="begin">Where would you like to begin?</p>
       <div class="path-cards">
         <a class="path-card" href="learn.html">
-          <span class="path-icon" aria-hidden="true">🌿</span>
           <span class="path-label">For individuals &amp; families</span>
           <span class="path-title">I want to learn</span>
-          <span class="path-desc">Curious about green burial, or want to help your family plan ahead.</span>
-          <span class="path-cta">Start learning →</span>
+          <span class="path-desc">What green burial is, what it costs, and how to plan ahead.</span>
+          <span class="path-cta">Start learning</span>
         </a>
         <a class="path-card" href="host.html">
-          <span class="path-icon" aria-hidden="true">🌱</span>
           <span class="path-label">For organizations</span>
           <span class="path-title">I want to host a session</span>
-          <span class="path-desc">Run a free 45-minute session with our ready-made toolkit.</span>
-          <span class="path-cta">See the toolkit →</span>
+          <span class="path-desc">A free 45-minute program with everything you need.</span>
+          <span class="path-cta">See the toolkit</span>
         </a>
       </div>
     </div>
-    <img class="botanical bottom" src="images/botanical-bottom.png" alt="">
   </section>
 
-  <section class="section">
+  <section class="section" style="padding-top:24px">
     <div class="container">
       <div class="two-col align-center">
+        <figure class="photo-frame wide reveal"><img src="images/moodboard/web/wicker-forest.jpg" alt="A wicker casket lined with a cream blanket, resting on moss in a woodland" loading="lazy"></figure>
         <div class="reveal">
           <p class="eyebrow">The basics</p>
           <h2>What is green burial?</h2>
           <p class="lead">Green burial is a burial without embalming chemicals, concrete vaults, or metal caskets. The body is placed in a biodegradable casket or shroud so it can return naturally to the earth.</p>
           <p>Other greener choices include human composting and water cremation.</p>
-          <p><a href="learn.html#compare">Compare all the options →</a></p>
-        </div>
-        <div class="reveal">
-          <div class="fact-stack">
-            <div class="fact"><span class="fact-num">1</span><p>Conventional burial puts embalming chemicals, concrete, and metal into the ground.</p></div>
-            <div class="fact"><span class="fact-num">2</span><p>Cremation uses a lot of fuel and releases emissions, including mercury.</p></div>
-            <div class="fact"><span class="fact-num">3</span><p>Embalming and burial vaults are usually <strong>not required by law</strong>.</p></div>
-          </div>
+          <p><a href="learn.html#options">Compare all the options</a></p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section tint">
-    <div class="container narrow center-text reveal">
-      <p class="eyebrow">Why it matters</p>
-      <h2>Most families don't know greener options exist</h2>
-      <p class="lead">When the time comes, families often have only a few days to decide, so they choose conventional burial or cremation. Greener options exist, but funeral homes often offer them only when families ask.</p>
-      <blockquote>"Your choices matter, because when more people ask funeral homes for greener options, more funeral homes start offering them."</blockquote>
+  <section class="floor">
+    <div class="floor-bg" role="img" aria-label="Moss, ferns, and small white flowers on a forest floor"></div>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why it matters</p>
+        <h2>Most families don't know greener options exist</h2>
+        <p>When the time comes, families often have only a few days to decide, so they choose conventional burial or cremation. Greener options exist, but funeral homes often offer them only when families ask.</p>
+      </div>
+      <div class="truths three">
+        <div class="truth reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M22 6c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19Z"/><path d="M17 27a5 5 0 0 0 5 5"/></svg><div><h3>Soil pollution</h3><p>Conventional burial puts embalming chemicals, concrete, and metal into the ground.</p></div></div>
+        <div class="truth reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 30h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16Z"/><path d="M16 36h12"/></svg><div><h3>Air emissions</h3><p>Cremation uses a lot of fuel and releases emissions, including mercury.</p></div></div>
+        <div class="truth reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="9" y="14" width="26" height="18" rx="2"/><path d="M9 20h26M15 14v-3h14v3"/></svg><div><h3>Not required by law</h3><p>Embalming and burial vaults are usually not required by law.</p></div></div>
+      </div>
+      <blockquote class="reveal">"Your choices matter, because when more people ask funeral homes for greener options, more funeral homes start offering them."</blockquote>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="cta-band reveal">
-        <h2>Learn more or host a session</h2>
-        <p>Learn about your options first, or bring the conversation to your community.</p>
-        <div class="btn-row center">
-          <a class="btn btn-primary" href="learn.html">Learn about green burial</a>
-          <a class="btn btn-outline-light" href="host.html">Host a session</a>
-        </div>
+  <section class="section question">
+    <div class="container reveal">
+      <p class="eyebrow">A question to sit with</p>
+      <p class="q">If your last gift could return something to the earth, what would you want it to be?</p>
+      <div class="chips" role="group" aria-label="Choose an answer" data-chips>
+        <button class="chip" type="button" aria-pressed="false" data-answer='Human composting turns the body into rich soil your family can use to plant a tree or a garden. &lt;a href="learn.html#option-composting"&gt;Learn about composting&lt;/a&gt;'>A garden</button>
+        <button class="chip" type="button" aria-pressed="false" data-answer='A natural burial lets you rest in the land itself, often in places protected for good. &lt;a href="learn.html#option-natural"&gt;Learn about natural burial&lt;/a&gt;'>A forest or meadow</button>
+        <button class="chip" type="button" aria-pressed="false" data-answer='A biodegradable urn can return ashes gently to the earth or the sea. &lt;a href="learn.html#option-urns"&gt;Learn about eco urns&lt;/a&gt;'>The ocean</button>
+        <button class="chip" type="button" aria-pressed="false" data-answer='That&#39;s okay. Most people haven&#39;t thought about it yet. &lt;a href="learn.html#options"&gt;Compare all the options&lt;/a&gt;'>I'm not sure yet</button>
+      </div>
+      <p class="answer" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="cta-band">
+      <h2>Learn more or host a session</h2>
+      <p>Learn about your options first, or bring the conversation to your community.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="learn.html">Learn about green burial</a>
+        <a class="btn btn-outline-light" href="host.html">Host a session</a>
       </div>
     </div>
   </section>
 </main>
+<div class="toast" role="status" aria-live="polite"></div>
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>

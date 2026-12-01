@@ -146,6 +146,29 @@ document.addEventListener("DOMContentLoaded", () => {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
+  // ---------- Home: "a question to sit with" chips ----------
+  document.querySelectorAll("[data-chips]").forEach((group) => {
+    const answer = group.parentElement.querySelector(".answer");
+    group.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        group.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        if (answer) answer.innerHTML = chip.dataset.answer;
+      });
+    });
+  });
+
+  // ---------- Learn: copy a conversation starter ----------
+  const toast = document.querySelector(".toast");
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.parentElement.querySelector("p").textContent.replace(/^"|"$/g, "");
+      try { await navigator.clipboard.writeText(text); } catch (_) { /* clipboard blocked */ }
+      btn.textContent = "Copied";
+      if (toast) { toast.textContent = "Copied. Now go start that conversation."; toast.classList.add("show"); }
+      setTimeout(() => { btn.textContent = "Copy"; if (toast) toast.classList.remove("show"); }, 1800);
+    });
+  });
+
   // ---------- Footer year ----------
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 });

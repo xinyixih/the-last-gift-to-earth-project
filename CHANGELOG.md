@@ -15,6 +15,18 @@ A record of changes to The Last Gift to Earth website. Newest changes go at the 
 
 ---
 
+## 2026-11-29: ⭐ New "Held" style across the whole site (branch `held-style`)
+**Who:** Kristine, with Claude
+
+- **Design:** New look for all four pages, inspired by the feeling of lying wrapped in a blanket, in a wicker basket, under the trees. Cream and wool backgrounds, Newsreader + Source Sans 3 fonts, leaf green buttons, wicker-brown labels. Sections overlap with soft rounded edges, like blankets laid on top of each other. Full details in `DESIGN.md`; preview in `style-guide-v3.html`.
+- **Design:** Home opens on a canopy photo (looking up through the trees). A blanket-textured panel tucks over it with the two paths: "I want to learn" and "I want to host a session".
+- **Design:** Learn, Host and About open with a photo band and the title tucked in below. The "problem" sections and the closing invitations sit on a forest-floor photo.
+- **Design:** The top menu is a solid cream bar with a new "Get the toolkit ↗" button.
+- **Content:** Home: the three facts now sit on the forest-floor photo with line icons. Added "A question to sit with" (garden / forest / ocean / not sure); each answer links to the matching option on Learn.
+- **Content:** Learn → Plan ahead: added three conversation starters with a Copy button. The "For yourself" placeholder is unchanged.
+- **Content:** Six new AI-generated images in `images/moodboard/web/`.
+- **Version control:** These changes are on the git branch `held-style`. The previous style is still on `main`. Switch with `git checkout main` / `git checkout held-style`.
+
 ## 2026-11-29: Removed in-page link pills; added a reading progress bar
 **Who:** Kristine, with Claude
 
